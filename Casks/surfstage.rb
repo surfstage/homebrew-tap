@@ -1,6 +1,6 @@
 cask "surfstage" do
-  version "0.4.1"
-  sha256 "cdd0ed53e4d16a423601e17c851a89f9c2583a791e5e52014fb0a0f19a265257"
+  version "0.5.0"
+  sha256 "be4a7c1a19ddea018b53cea0bb6e0e40a52cfd2f835316eaa2ab5e733d09ef7d"
 
   url "https://releases.surfstage.co/downloads/SurfStage-#{version}.dmg"
   name "SurfStage"
@@ -19,6 +19,7 @@ cask "surfstage" do
   depends_on macos: :tahoe
 
   app "SurfStage.app"
+  binary "#{appdir}/SurfStage.app/Contents/Helpers/surfstage"
 
   zap trash: [
     "~/Library/Application Support/SurfStage",
