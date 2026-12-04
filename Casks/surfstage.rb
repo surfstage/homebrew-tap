@@ -1,6 +1,6 @@
 cask "surfstage" do
-  version "0.5.0"
-  sha256 "be4a7c1a19ddea018b53cea0bb6e0e40a52cfd2f835316eaa2ab5e733d09ef7d"
+  version "0.5.1"
+  sha256 "7486469e3b776a8644696a8f78181531268ae50f13d2d0d9d6dccdec7b258bd8"
 
   url "https://releases.surfstage.co/downloads/SurfStage-#{version}.dmg"
   name "SurfStage"
