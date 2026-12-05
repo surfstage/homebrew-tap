@@ -1,31 +1,29 @@
 cask "surfstage" do
-  version "0.5.1"
-  sha256 "7486469e3b776a8644696a8f78181531268ae50f13d2d0d9d6dccdec7b258bd8"
+  version "0.1.1"
+  sha256 "2045133a15ddd3f4a2d4d1d12667a4b49c7a51889b4e2afe90c4787bd1278cbf"
 
-  url "https://releases.surfstage.co/downloads/SurfStage-#{version}.dmg"
+  url "https://releases.surfstage.co/app/#{version}/SurfStage-#{version}.dmg"
   name "SurfStage"
   desc "Native app for GitHub pull requests and reviews"
   homepage "https://surfstage.co/"
 
   livecheck do
-    url "https://releases.surfstage.co/appcast.xml"
-    strategy :sparkle do |items|
-      items.find { |item| item.channel.nil? }&.short_version
+    url "https://releases.surfstage.co/app/stable.json"
+    strategy :json do |json|
+      json["version"]
     end
   end
 
   auto_updates true
+  depends_on arch: :arm64
   depends_on formula: "gh"
-  depends_on macos: :tahoe
+  depends_on macos: ">= :tahoe"
 
   app "SurfStage.app"
-  binary "#{appdir}/SurfStage.app/Contents/Helpers/surfstage"
 
   zap trash: [
-    "~/Library/Application Support/SurfStage",
+    "~/Library/Application Support/app.surfstage.mac",
     "~/Library/Caches/app.surfstage.mac",
-    "~/Library/HTTPStorages/app.surfstage.mac",
-    "~/Library/HTTPStorages/app.surfstage.mac.binarycookies",
-    "~/Library/Preferences/app.surfstage.mac.plist",
+    "~/Library/WebKit/app.surfstage.mac",
   ]
 end
